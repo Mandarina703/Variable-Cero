@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Variable Cero — Data Science & AI Store</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23facc15' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='8' rx='2' ry='2' fill='%230c1428'/%3E%3Crect x='2' y='14' width='20' height='8' rx='2' ry='2' fill='%230c1428'/%3E%3Cline x1='6' y1='6' x2='6.01' y2='6'/%3E%3Cline x1='6' y1='18' x2='6.01' y2='18'/%3E%3Cline x1='10' y1='6' x2='14' y2='6'/%3E%3Cline x1='10' y1='18' x2='14' y2='18'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +102,6 @@
     <header class="hero-aura border-b border-vc-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                <!-- Izquierda: Variable Cero -->
                 <a href="#" class="flex items-center gap-3.5 shrink-0 group">
                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-vc-blue to-vc-yellow p-[1.5px] shadow-lg shadow-vc-blue/25">
                         <div class="w-full h-full bg-vc-surface rounded-[14px] flex items-center justify-center">
@@ -116,7 +116,6 @@
                     </div>
                 </a>
 
-                <!-- Derecha: Lema -->
                 <div class="lg:text-right max-w-2xl">
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-vc-yellow mb-1">
                         <span class="w-2 h-2 rounded-full bg-vc-yellow animate-pulse"></span>
@@ -128,7 +127,6 @@
                 </div>
             </div>
 
-            <!-- Barra inferior del header con buscador, lobby, contacto y cesta -->
             <div class="mt-6 pt-5 border-t border-vc-border/80 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex-1 min-w-[240px] max-w-md relative">
                     <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Buscar en los 3.500 productos..."
@@ -161,7 +159,7 @@
         </div>
     </header>
 
-    <!-- 3. PRODUCTOS CON SUS CATEGORÍAS (JUSTO DEBAJO) -->
+    <!-- 3. PRODUCTOS CON SUS CATEGORÍAS -->
     <section id="escaparate" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
@@ -271,7 +269,7 @@
         </div>
     </section>
 
-    <!-- 4. ACCESOS DIRECTOS (8 BLOQUES) -->
+    <!-- 4. ACCESOS DIRECTOS -->
     <section id="bloques" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
             <div>
@@ -377,10 +375,22 @@
                 </div>
                 <span class="mt-4 text-xs font-bold text-vc-sky">Ver garantías →</span>
             </div>
+
+            <div onclick="openModal('retos')" class="card-shine rounded-2xl bg-gradient-to-br from-vc-surface to-vc-yellow/10 border border-vc-yellow/60 hover:border-vc-yellow p-5 cursor-pointer flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display text-xs font-bold text-vc-yellow bg-vc-bg px-2.5 py-1 rounded-lg border border-vc-border">RETOS</span>
+                        <span id="dailyChallengesBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-vc-yellow text-vc-bg">0/3 CUPONES</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white">Retos Diarios</h3>
+                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Mates Bachillerato, FyQ 3º ESO y Robótica Web/Python.</p>
+                </div>
+                <span class="mt-4 text-xs font-bold text-vc-yellow">Jugar retos →</span>
+            </div>
         </div>
     </section>
 
-    <!-- 5. CUPONES (DEBAJO DE LOS ACCESOS DIRECTOS) -->
+    <!-- 5. CUPONES -->
     <section id="cupones" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-12">
         <div class="rounded-2xl bg-gradient-to-r from-vc-surface via-vc-card to-vc-surface border border-vc-blue/40 p-5 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-5 shadow-xl">
             <div class="text-center lg:text-left">
@@ -598,7 +608,6 @@
 
                 <div id="cartItemsContainer" class="mt-4 space-y-3 max-h-[42vh] overflow-y-auto pr-1"></div>
 
-                <!-- Campo para aplicar cupones dentro de la cesta -->
                 <div class="mt-5 pt-4 border-t border-vc-border">
                     <label for="couponInput" class="block text-xs font-bold text-vc-yellow mb-2">Aplicar cupón de descuento</label>
                     <div class="flex gap-2">
@@ -641,7 +650,7 @@
         </div>
     </div>
 
-    <!-- MODAL PARA LOS 8 ACCESOS DIRECTOS -->
+    <!-- MODAL PARA LOS ACCESOS DIRECTOS -->
     <div id="sectionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-vc-bg/85 backdrop-blur-sm">
         <div class="bg-vc-surface border border-vc-blue/50 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
             <button onclick="closeModal()" aria-label="Cerrar"
@@ -784,17 +793,26 @@
             { id: 'ED-10', name: 'Certificación Oficial Variable Cero: Lead AI & Data Architect', subCategory: 'Formación & Certs', badge: '-28%', oldPrice: 599, price: 431, stockLeft: 7, specs: 'Prueba técnica de 6 horas evaluada por tribunal de arquitectos IA', isOffer: true, isTrend: false },
             { id: 'ED-11', name: 'Pase Anual Variable Cero Data Academy (Acceso Total + Clúster GPU)', subCategory: 'Formación & Certs', badge: '-50%', oldPrice: 899, price: 449, stockLeft: 8, specs: 'Todos los cursos, talleres en vivo y actualizaciones mensuales incluidos', isOffer: true, isTrend: true },
 
-            { id: 'GP-01', name: 'MSI GeForce RTX 5060 8G Gaming OC', subCategory: 'Gráficas & Placas Base', badge: '-22%', oldPrice: 499, price: 389, stockLeft: 5, specs: 'Reacondicionado', isOffer: true, isTrend: true },
-            { id: 'GP-02', name: 'PNY GeForce RTX 5090 ARGB Overclocked Triple Fan 32GB GDDR7 Reflex 2 RTX AI DLSS4', subCategory: 'Gráficas & Placas Base', badge: '-25%', oldPrice: 9999, price: 7499, stockLeft: 3, specs: 'La gráfica más potente al mejor precio', isOffer: true, isTrend: true },
+            { id: 'GP-01', name: 'MSI GeForce RTX 5060 8G Gaming OC', subCategory: 'Gráficas & Placas Base', badge: '-22%', oldPrice: 499, price: 389, stockLeft: 5, specs: 'Reacondicionado · 8GB GDDR7 · Refrigeración Twin Frozr', isOffer: true, isTrend: true },
+            { id: 'GP-02', name: 'PNY GeForce RTX 5090 ARGB Overclocked Triple Fan 32GB GDDR7 Reflex 2 RTX AI DLSS4', subCategory: 'Gráficas & Placas Base', badge: '-25%', oldPrice: 9999, price: 7499, stockLeft: 3, specs: 'La gráfica más potente al mejor precio · 32GB GDDR7', isOffer: true, isTrend: true },
             { id: 'GP-03', name: 'Placa Base MSI PRO B850-S EVO WIFI AMD B850 AM5 DDR5 ATX WiFi 7 PCIe 5.0 2.5GbE M.2 RAID', subCategory: 'Gráficas & Placas Base', badge: '-10%', oldPrice: 185, price: 167, stockLeft: 6, specs: 'Placa base MSI PRO compatible con Ryzen 7000, 8000 y 9000', isOffer: true, isTrend: false },
-            { id: 'GP-04', name: 'Placa Base MSI X870E GAMING PLUS WIFI', subCategory: 'Gráficas & Placas Base', badge: '-15%', oldPrice: 236, price: 200, stockLeft: 8, specs: 'Placa base compatible con Ryzen', isOffer: true, isTrend: false },
-            { id: 'GP-05', name: 'Asus Dual GeForce RTX 3060 OC Edition V2 12GB GDDR6', subCategory: 'Gráficas & Placas Base', badge: '-15%', oldPrice: 509, price: 433, stockLeft: 6, specs: 'Gráfica Asus Dual', isOffer: true, isTrend: false },
-            { id: 'GP-06', name: 'Tarjeta Gráfica ASUS Radeon AI PRO R9700 32GB GDDR6 PCIe 5.0 IA Profesional', subCategory: 'Gráficas & Placas Base', badge: '-30%', oldPrice: 2500, price: 1750, stockLeft: 1, specs: 'Gráfica Asus Radeon', isOffer: true, isTrend: true },
+            { id: 'GP-04', name: 'Placa Base MSI X870E GAMING PLUS WIFI', subCategory: 'Gráficas & Placas Base', badge: '-15%', oldPrice: 236, price: 200, stockLeft: 8, specs: 'Placa base compatible con Ryzen · USB4 y PCIe 5.0', isOffer: true, isTrend: false },
+            { id: 'GP-05', name: 'Asus Dual GeForce RTX 3060 OC Edition V2 12GB GDDR6', subCategory: 'Gráficas & Placas Base', badge: '-15%', oldPrice: 509, price: 433, stockLeft: 6, specs: 'Gráfica Asus Dual · 12GB VRAM para modelos y render', isOffer: true, isTrend: false },
+            { id: 'GP-06', name: 'Tarjeta Gráfica ASUS Radeon AI PRO R9700 32GB GDDR6 PCIe 5.0 IA Profesional', subCategory: 'Gráficas & Placas Base', badge: '-30%', oldPrice: 2500, price: 1750, stockLeft: 1, specs: 'Gráfica Asus Radeon · 32GB para cargas IA y workstation', isOffer: true, isTrend: true },
             { id: 'GP-07', name: 'Placa Base MSI B760 GAMING PLUS WIFI Intel B760 LGA1700 DDR4 ATX WiFi 6 PCIe 4.0', subCategory: 'Gráficas & Placas Base', badge: '-10%', oldPrice: 163, price: 147, stockLeft: 5, specs: 'Placa Base compatible con Intel Core hasta 14ª generación', isOffer: true, isTrend: false },
             { id: 'GP-08', name: 'ASUS TUF GAMING B850-PLUS WIFI Reacondicionado', subCategory: 'Gráficas & Placas Base', badge: '-10%', oldPrice: 169, price: 152, stockLeft: 5, specs: 'Placa Base compatible con AMD Ryzen 7000, 8000 y 9000 Series', isOffer: true, isTrend: false },
-            { id: 'GP-09', name: 'Sapphire PULSE AMD Radeon RX 9070 XT 16GB GDDR6 FSR 4', subCategory: 'Gráficas & Placas Base', badge: '-15%', oldPrice: 1000, price: 850, stockLeft: 4, specs: 'Gráfica en colaboración con Pulse', isOffer: true, isTrend: true },
-            { id: 'GP-10', name: 'MSI GeForce RTX 5080 VENTUS 3X OC 16GB GDDR7 Reflex 2 RTX AI DLSS4', subCategory: 'Gráficas & Placas Base', badge: '-20%', oldPrice: 2230, price: 1784, stockLeft: 3, specs: 'Gráfica 5080 con 16GB', isOffer: true, isTrend: false },
-            { id: 'GP-11', name: 'ASUS PRIME Z790-P WIFI', subCategory: 'Gráficas & Placas Base', badge: '-15%', oldPrice: 220, price: 187, stockLeft: 6, specs: 'Placa base compatible Ryzen 7000', isOffer: true, isTrend: false }
+            { id: 'GP-09', name: 'Sapphire PULSE AMD Radeon RX 9070 XT 16GB GDDR6 FSR 4', subCategory: 'Gráficas & Placas Base', badge: '-15%', oldPrice: 1000, price: 850, stockLeft: 4, specs: 'Gráfica en colaboración con Pulse · 16GB GDDR6', isOffer: true, isTrend: true },
+            { id: 'GP-10', name: 'MSI GeForce RTX 5080 VENTUS 3X OC 16GB GDDR7 Reflex 2 RTX AI DLSS4', subCategory: 'Gráficas & Placas Base', badge: '-20%', oldPrice: 2230, price: 1784, stockLeft: 3, specs: 'Gráfica 5080 con 16GB GDDR7 y triple ventilador', isOffer: true, isTrend: false },
+            { id: 'GP-11', name: 'ASUS PRIME Z790-P WIFI', subCategory: 'Gráficas & Placas Base', badge: '-15%', oldPrice: 220, price: 187, stockLeft: 6, specs: 'Placa base ATX LGA1700 · DDR5 y 3x M.2 PCIe 4.0', isOffer: true, isTrend: false },
+            { id: 'GP-12', name: 'Gigabyte GeForce RTX 5070 Ti WINDFORCE OC 16GB GDDR7', subCategory: 'Gráficas & Placas Base', badge: '-18%', oldPrice: 1149, price: 942, stockLeft: 6, specs: '16GB GDDR7 · DLSS 4 · Refrigeración Windforce 3X', isOffer: true, isTrend: true },
+            { id: 'GP-13', name: 'Placa Base GIGABYTE X870 AORUS ELITE WIFI7 AMD AM5 DDR5', subCategory: 'Gráficas & Placas Base', badge: '-14%', oldPrice: 319, price: 274, stockLeft: 7, specs: 'VRM 16+2+2 fases · PCIe 5.0 x16 · WiFi 7 y 2.5GbE', isOffer: true, isTrend: false },
+            { id: 'GP-14', name: 'ASUS ROG STRIX GeForce RTX 4070 SUPER OC 12GB GDDR6X', subCategory: 'Gráficas & Placas Base', badge: '-20%', oldPrice: 749, price: 599, stockLeft: 5, specs: '12GB GDDR6X · Chasis metálico ROG Strix · Dual BIOS', isOffer: true, isTrend: false },
+            { id: 'GP-15', name: 'Placa Base ASRock B650M Pro RS WiFi AMD AM5 Micro-ATX DDR5', subCategory: 'Gráficas & Placas Base', badge: '-16%', oldPrice: 169, price: 142, stockLeft: 9, specs: 'Formato Micro-ATX · Soporte Ryzen 7000/8000/9000 · WiFi 6E', isOffer: true, isTrend: false },
+            { id: 'GP-16', name: 'ZOTAC GAMING GeForce RTX 4080 SUPER Trinity Black Edition 16GB', subCategory: 'Gráficas & Placas Base', badge: '-19%', oldPrice: 1199, price: 971, stockLeft: 4, specs: '16GB GDDR6X · IceStorm 2.0 · Ideal 4K y entrenamiento local', isOffer: true, isTrend: true },
+            { id: 'GP-17', name: 'Placa Base ASUS TUF GAMING Z890-PLUS WIFI Intel LGA1851 DDR5', subCategory: 'Gráficas & Placas Base', badge: '-12%', oldPrice: 329, price: 289, stockLeft: 6, specs: 'Socket LGA1851 · Thunderbolt 4 · 4x ranuras M.2', isOffer: true, isTrend: false },
+            { id: 'GP-18', name: 'PowerColor Hellhound AMD Radeon RX 7900 XTX 24GB GDDR6', subCategory: 'Gráficas & Placas Base', badge: '-23%', oldPrice: 1099, price: 846, stockLeft: 4, specs: '24GB VRAM para modelos grandes · Triple ventilador silencioso', isOffer: true, isTrend: false },
+            { id: 'GP-19', name: 'Placa Base MSI MAG B650 TOMAHAWK WIFI AM5 DDR5 ATX', subCategory: 'Gráficas & Placas Base', badge: '-17%', oldPrice: 229, price: 190, stockLeft: 8, specs: 'VRM refrigerado · 3x M.2 Gen4 · LAN 2.5G y WiFi 6E', isOffer: true, isTrend: false },
+            { id: 'GP-20', name: 'Gainward GeForce RTX 4060 Ghost 8GB GDDR6 OC', subCategory: 'Gráficas & Placas Base', badge: '-21%', oldPrice: 349, price: 275, stockLeft: 11, specs: '8GB GDDR6 · Diseño compacto de doble ventilador · DLSS 3', isOffer: true, isTrend: false }
         ];
 
         const extraCategoryBlueprints = [
@@ -850,27 +868,167 @@
 
         const productsDB = buildFullCatalog();
 
-        function getCategoryVisual(subCategory) {
-            const category = subCategory.toLowerCase();
-            const imageMap = [
-                { keys: ['torres', 'pc', 'ordenadores', 'portátiles'], image: 'photo-1587202372775-e229f172b9d7' },
-                { keys: ['móviles', 'smartphones', 'teléfonos'], image: 'photo-1511707171634-5f897ff02aa9' },
-                { keys: ['monitores', 'pantallas'], image: 'photo-1527443224154-c4a3942d3acf' },
-                { keys: ['auriculares', 'audio', 'sonido'], image: 'photo-1505740420928-5e560c06d30e' },
-                { keys: ['mesas', 'escritorios'], image: 'photo-1497366754035-f200968a6e72' },
-                { keys: ['sillas', 'ergonomía'], image: 'photo-1580480055273-228ff5388ef8' },
-                { keys: ['streamdeck', 'stream deck', 'capturadoras'], image: 'photo-1593305841991-05c297ba4575' },
-                { keys: ['ratones', 'mouse'], image: 'photo-1527814050087-3793815479db' },
-                { keys: ['teclados'], image: 'photo-1587829741301-dc798b83add3' },
-                { keys: ['relojes', 'smartwatch'], image: 'photo-1523275335684-37898b6baf30' },
-                { keys: ['videojuegos', 'gaming'], image: 'photo-1593305841991-05c297ba4575' },
-                { keys: ['procesadores', 'componentes'], image: 'photo-1555617981-dac3880eac6e' },
-                { keys: ['cloud', 'compute', 'gpu', 'servidores'], image: 'photo-1558494949-ef010cbdcc31' },
-                { keys: ['datasets', 'notebooks', 'scripts', 'software', 'ia'], image: 'photo-1551288049-bebda4e38f71' }
-            ];
-            const match = imageMap.find(item => item.keys.some(key => category.includes(key)));
-            const imageId = match ? match.image : 'photo-1518770660439-4636190af475';
-            return `<img src="https://images.unsplash.com/${imageId}?auto=format&fit=crop&w=1000&q=85" alt="Imagen de ${subCategory}" class="w-full h-56 sm:h-72 object-cover rounded-2xl bg-vc-bg border border-vc-border" loading="lazy">`;
+        const categoryGalleryMap = {
+            'Datasets & Corpus': [
+                'photo-1551288049-bebda4e38f71',
+                'photo-1460925895917-afdab827c52f',
+                'photo-1504868584819-f8e8b4b6d7e3'
+            ],
+            'Modelos IA & Weights': [
+                'photo-1677442136019-21780ecad995',
+                'photo-1620712943543-bcc4688e7485',
+                'photo-1518770660439-4636190af475'
+            ],
+            'Pipelines & ETL': [
+                'photo-1558494949-ef010cbdcc31',
+                'photo-1518770660439-4636190af475',
+                'photo-1551288049-bebda4e38f71'
+            ],
+            'Servidores & GPUs IA': [
+                'photo-1558494949-ef010cbdcc31',
+                'photo-1591799264318-7e6ef8ddb7ea',
+                'photo-1587202372775-e229f172b9d7'
+            ],
+            'APIs & Conectores': [
+                'photo-1544197150-b99a580bb7a8',
+                'photo-1551288049-bebda4e38f71',
+                'photo-1460925895917-afdab827c52f'
+            ],
+            'Notebooks & Scripts': [
+                'photo-1515879218367-8466d910aaa4',
+                'photo-1461749280684-dccba630e2f6',
+                'photo-1555066931-4365d14bab8c'
+            ],
+            'Cloud & Compute': [
+                'photo-1558494949-ef010cbdcc31',
+                'photo-1451187580459-43490279c0fa',
+                'photo-1544197150-b99a580bb7a8'
+            ],
+            'Libros & Papers': [
+                'photo-1532012197267-da84d127e765',
+                'photo-1495446815901-a7297e633e8d',
+                'photo-1512820790803-83ca734da794'
+            ],
+            'Formación & Certs': [
+                'photo-1522202176988-66273c2fd55f',
+                'photo-1516321318423-f06f85e504b3',
+                'photo-1531482615713-2afd69097998'
+            ],
+            'Gráficas & Placas Base': [
+                'photo-1591799264318-7e6ef8ddb7ea',
+                'photo-1518770660439-4636190af475',
+                'photo-1555617981-dac3880eac6e'
+            ],
+            'Torres de PC': [
+                'photo-1587202372775-e229f172b9d7',
+                'photo-1593640408182-31c70c8268f5',
+                'photo-1624705002806-5d72df19c3ad'
+            ],
+            'Móviles': [
+                'photo-1511707171634-5f897ff02aa9',
+                'photo-1592899677977-9c10ca588bbd',
+                'photo-1580910051074-3eb694886505'
+            ],
+            'Refrigeraciones Líquidas': [
+                'photo-1587202372634-32705e3bf49c',
+                'photo-1624705002806-5d72df19c3ad',
+                'photo-1555617981-dac3880eac6e'
+            ],
+            'Monitores': [
+                'photo-1527443224154-c4a3942d3acf',
+                'photo-1585792180665-5769491ad66e',
+                'photo-1547394765-185e1e68f34e'
+            ],
+            'Capturadoras': [
+                'photo-1593305841991-05c297ba4575',
+                'photo-1518770660439-4636190af475',
+                'photo-1550751827-4bd374c3f58b'
+            ],
+            'Pulsómetros': [
+                'photo-1576243345690-4e4b79b63288',
+                'photo-1510017803434-a899398421b3',
+                'photo-1523275335684-37898b6baf30'
+            ],
+            'Relojes': [
+                'photo-1523275335684-37898b6baf30',
+                'photo-1546868871-7041f2a55e12',
+                'photo-1508685096489-7aacd43bd3b1'
+            ],
+            'Videojuegos': [
+                'photo-1593305841991-05c297ba4575',
+                'photo-1542751371-adc38448a05e',
+                'photo-1538481199705-c710c4e965fc'
+            ],
+            'Ratones': [
+                'photo-1527814050087-3793815479db',
+                'photo-1615663245857-ac93bb7c39e7',
+                'photo-1563297007-0686b7003af7'
+            ],
+            'Teclados': [
+                'photo-1587829741301-dc798b83add3',
+                'photo-1595225476474-87563907a212',
+                'photo-1618384887929-16ec33fab9ef'
+            ],
+            'Procesadores': [
+                'photo-1591799264318-7e6ef8ddb7ea',
+                'photo-1555617981-dac3880eac6e',
+                'photo-1518770660439-4636190af475'
+            ]
+        };
+
+        const setupSubcategoryGalleryMap = {
+            'Auriculares': [
+                'photo-1505740420928-5e560c06d30e',
+                'photo-1583394838336-acd977736f90',
+                'photo-1618366712010-f4ae9c647dcb'
+            ],
+            'Mesas': [
+                'photo-1497366754035-f200968a6e72',
+                'photo-1518455027359-f3f8164ba6bd',
+                'photo-1593642632823-8f785ba67e45'
+            ],
+            'Sillas': [
+                'photo-1580480055273-228ff5388ef8',
+                'photo-1505843490538-513632de7167',
+                'photo-1592078615290-033ee584e267'
+            ],
+            'StreamDecks': [
+                'photo-1598550476439-6847785fcea6',
+                'photo-1550751827-4bd374c3f58b',
+                'photo-1542751371-adc38448a05e'
+            ]
+        };
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        function getProductVisual(product) {
+            let pool;
+            if (product.setupType && setupSubcategoryGalleryMap[product.setupType]) {
+                pool = setupSubcategoryGalleryMap[product.setupType];
+            } else if (categoryGalleryMap[product.subCategory]) {
+                pool = categoryGalleryMap[product.subCategory];
+            } else {
+                pool = ['photo-1518770660439-4636190af475', 'photo-1551288049-bebda4e38f71', 'photo-1587202372775-e229f172b9d7'];
+            }
+
+            const idx = hashString(product.id) % pool.length;
+            const imageId = pool[idx];
+            const label = product.setupType ? `${product.subCategory} · ${product.setupType}` : product.subCategory;
+
+            return `
+                <img
+                    src="https://images.unsplash.com/${imageId}?auto=format&fit=crop&w=1000&q=85"
+                    alt="Imagen de ${label}"
+                    class="w-full h-56 sm:h-72 object-cover rounded-2xl bg-vc-bg border border-vc-border"
+                    loading="lazy"
+                >
+            `;
         }
 
         function openProductDetail(productId) {
@@ -882,10 +1040,10 @@
                 <div class="space-y-5">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="px-2.5 py-1 rounded-lg bg-vc-blue/20 border border-vc-blue/40 font-display text-xs font-bold text-vc-sky">${product.id}</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-vc-bg border border-vc-border text-xs font-semibold text-slate-300">${product.subCategory}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-vc-bg border border-vc-border text-xs font-semibold text-slate-300">${product.setupType ? `${product.subCategory} (${product.setupType})` : product.subCategory}</span>
                         <span class="px-2.5 py-1 rounded-lg bg-vc-yellow text-vc-bg text-xs font-extrabold">${product.badge}</span>
                     </div>
-                    <div>${getCategoryVisual(product.subCategory)}</div>
+                    <div>${getProductVisual(product)}</div>
                     <div>
                         <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">${product.name}</h3>
                         <p class="text-sm text-slate-300 mt-3 leading-relaxed">${product.name} pertenece a la categoría "${product.subCategory}" de Variable Cero. ${product.specs}.</p>
@@ -928,6 +1086,214 @@
             { author: 'Carlos_MLOps', rating: 5, comment: 'Desplegamos la plantilla Lakehouse Iceberg + Spark en una tarde.', date: 'Ayer' },
             { author: 'SofiaQuant', rating: 5, comment: 'El Dataset Financiero Tick-by-Tick NYSE/NASDAQ tiene una calidad brutal.', date: 'Hace 3 días' }
         ];
+
+        // RETOS DIARIOS:
+        // 1) Matemáticas nivel Bachillerato
+        // 2) Física o Química 3º ESO (varía cada día)
+        // 3) Robótica con HTML, CSS, JS y Python
+        const mathBachChallengesPool = [
+            {
+                id: 'bach-derivada-pol',
+                domain: 'Matemáticas · Bachillerato',
+                title: 'Derivada de una función polinómica',
+                rewardLabel: '-15€ EXTRA',
+                coupon: 'BACH15DER',
+                question: 'Si f(x) = 3x⁴ − 5x² + 2x − 7, ¿cuál es su derivada f′(x)?',
+                options: ['12x³ − 10x + 2', '3x³ − 10x + 2', '12x³ − 5x + 2'],
+                correctIndex: 0
+            },
+            {
+                id: 'bach-limite-indet',
+                domain: 'Matemáticas · Bachillerato',
+                title: 'Límite con indeterminación 0/0',
+                rewardLabel: '-15€ EXTRA',
+                coupon: 'BACH15LIM',
+                question: 'Calcula lim(x → 2) de (x² − 4) / (x − 2).',
+                options: ['4', '0', '2'],
+                correctIndex: 0
+            },
+            {
+                id: 'bach-determinante-2x2',
+                domain: 'Matemáticas · Bachillerato',
+                title: 'Determinante de una matriz 2×2',
+                rewardLabel: '-15€ EXTRA',
+                coupon: 'BACH15DET',
+                question: 'Sea A = [[4, 1], [3, 2]]. ¿Cuál es el valor de det(A)?',
+                options: ['5', '11', '8'],
+                correctIndex: 0
+            },
+            {
+                id: 'bach-trigo-sen',
+                domain: 'Matemáticas · Bachillerato',
+                title: 'Identidad trigonométrica fundamental',
+                rewardLabel: '-15€ EXTRA',
+                coupon: 'BACH15TRIG',
+                question: 'Si cos(α) = 3/5 y α está en el primer cuadrante, ¿cuánto vale sen(α)?',
+                options: ['4/5', '2/5', '3/4'],
+                correctIndex: 0
+            }
+        ];
+
+        const esoFyQChallengesPool = [
+            {
+                id: 'eso3-mru-vel',
+                domain: 'Física 3º ESO · Movimiento',
+                title: 'Velocidad media en MRU',
+                rewardLabel: '-15€ EXTRA',
+                coupon: 'ESO15MRU',
+                question: 'Un patinete recorre 180 m en línea recta en 30 s a velocidad constante. ¿Cuál es su velocidad en m/s?',
+                options: ['6 m/s', '5400 m/s', '0,16 m/s'],
+                correctIndex: 0
+            },
+            {
+                id: 'eso3-densidad',
+                domain: 'Física y Química 3º ESO · Materia',
+                title: 'Cálculo de la densidad',
+                rewardLabel: '-15€ EXTRA',
+                coupon: 'ESO15DENS',
+                question: 'Un bloque tiene una masa de 240 g y un volumen de 30 cm³. ¿Cuál es su densidad?',
+                options: ['8 g/cm³', '7200 g/cm³', '0,125 g/cm³'],
+                correctIndex: 0
+            },
+            {
+                id: 'eso3-formulacion-h2o',
+                domain: 'Química 3º ESO · Formulación',
+                title: 'Fórmulas químicas básicas',
+                rewardLabel: '-15€ EXTRA',
+                coupon: 'ESO15QUIM',
+                question: '¿Cuál es la fórmula química del cloruro de sodio (sal común)?',
+                options: ['NaCl', 'KCl', 'Na₂O'],
+                correctIndex: 0
+            },
+            {
+                id: 'eso3-ley-ohm',
+                domain: 'Física 3º ESO · Electricidad',
+                title: 'Ley de Ohm sencilla',
+                rewardLabel: '-15€ EXTRA',
+                coupon: 'ESO15OHM',
+                question: 'Si una resistencia es de 10 Ω y circula una corriente de 2 A, ¿qué voltaje (V = I · R) hay entre sus extremos?',
+                options: ['20 V', '5 V', '12 V'],
+                correctIndex: 0
+            }
+        ];
+
+        const roboticsWebPyChallengesPool = [
+            {
+                id: 'rob-js-fetch-api',
+                domain: 'Robótica (JS + Python) · Control',
+                title: 'Enviar orden de velocidad desde JS a servidor Python',
+                rewardLabel: '-20€ EXTRA',
+                coupon: 'ROB20API',
+                question: 'En un panel web de robótica (HTML/CSS/JS) conectado a un backend en Python (Flask/FastAPI), ¿qué método de fetch() suele usarse para enviar comandos de motor como JSON?',
+                options: ['fetch("/motor", { method: "POST", body: JSON.stringify({ vel: 120 }) })', 'fetch("/motor", { method: "DELETE" })', 'css.style.motor("POST")'],
+                correctIndex: 0
+            },
+            {
+                id: 'rob-python-gpio-pwm',
+                domain: 'Robótica (Python) · Actuadores',
+                title: 'Control de velocidad de motor DC con PWM en Python',
+                rewardLabel: '-20€ EXTRA',
+                coupon: 'ROB20PWM',
+                question: 'En un script en Python para controlar un motor con PWM (por ejemplo en Raspberry Pi), ¿qué indica un ciclo de trabajo (duty cycle) del 50%?',
+                options: ['La señal está en nivel alto la mitad del periodo, reduciendo la potencia media entregada', 'Que el motor gira exactamente a 50 revoluciones por segundo', 'Que el pin GPIO está desconectado de tierra'],
+                correctIndex: 0
+            },
+            {
+                id: 'rob-html-css-telemetry',
+                domain: 'Robótica (HTML + CSS + JS) · Telemetría',
+                title: 'Actualizar un indicador de batería/sensor en la interfaz web',
+                rewardLabel: '-20€ EXTRA',
+                coupon: 'ROB20UI',
+                question: 'Si tienes <span id="dist">0 cm</span> en HTML y quieres actualizarlo desde JS con el dato recibido de Python, ¿qué usas?',
+                options: ['document.getElementById("dist").textContent = `${cm} cm`', 'document.getElementById("dist").href = cm', 'style.cssText("dist")'],
+                correctIndex: 0
+            },
+            {
+                id: 'rob-python-serial-sensor',
+                domain: 'Robótica (Python) · Sensores',
+                title: 'Lectura de telemetría por puerto serie en Python',
+                rewardLabel: '-20€ EXTRA',
+                coupon: 'ROB20SER',
+                question: 'Al leer una línea por puerto serie en Python con pyserial (puerto.readline()), ¿por qué suele hacerse .decode("utf-8").strip()?',
+                options: ['Para convertir los bytes recibidos a texto (str) y quitar saltos de línea como \\r\\n', 'Para compilar el código HTML y CSS del robot', 'Para aumentar la tensión de la batería'],
+                correctIndex: 0
+            }
+        ];
+
+        function getTodayKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getDailyChallenges() {
+            const dateKey = getTodayKey();
+            const seed = hashString(dateKey);
+
+            const mathPick = mathBachChallengesPool[seed % mathBachChallengesPool.length];
+            const fyqPick = esoFyQChallengesPool[Math.floor(seed / 7) % esoFyQChallengesPool.length];
+            const robPick = roboticsWebPyChallengesPool[Math.floor(seed / 13) % roboticsWebPyChallengesPool.length];
+
+            return [mathPick, fyqPick, robPick];
+        }
+
+        function loadWonCouponsForToday() {
+            const dateKey = getTodayKey();
+            try {
+                const raw = localStorage.getItem('vc_daily_challenges_v2');
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.date === dateKey && Array.isArray(parsed.coupons)) {
+                    return parsed.coupons;
+                }
+            } catch (err) {
+                console.warn('No se pudo leer el progreso diario:', err);
+            }
+            return [];
+        }
+
+        function saveWonCouponsForToday(coupons) {
+            const dateKey = getTodayKey();
+            try {
+                localStorage.setItem('vc_daily_challenges_v2', JSON.stringify({
+                    date: dateKey,
+                    coupons: coupons
+                }));
+            } catch (err) {
+                console.warn('No se pudo guardar el progreso diario:', err);
+            }
+        }
+
+        let wonChallengeCoupons = loadWonCouponsForToday();
+
+        function updateDailyChallengesBadge() {
+            const badge = document.getElementById('dailyChallengesBadge');
+            if (badge) {
+                badge.textContent = `${wonChallengeCoupons.length}/${getDailyChallenges().length} CUPONES`;
+            }
+        }
+
+        function claimChallengeCoupon(challengeId, chosenIndex) {
+            const todayChallenges = getDailyChallenges();
+            const ch = todayChallenges.find(c => c.id === challengeId);
+            if (!ch) return;
+
+            if (chosenIndex !== ch.correctIndex) {
+                showToast('Respuesta incorrecta. ¡Inténtalo de nuevo!');
+                return;
+            }
+
+            if (!wonChallengeCoupons.includes(ch.coupon)) {
+                wonChallengeCoupons.push(ch.coupon);
+                saveWonCouponsForToday(wonChallengeCoupons);
+                updateDailyChallengesBadge();
+            }
+
+            showToast(`¡Reto superado! Cupón ${ch.coupon} desbloqueado`);
+            openModal('retos');
+        }
 
         function renderProducts() {
             const grid = document.getElementById('productsGrid');
@@ -979,7 +1345,7 @@
                         <div class="px-4 py-2.5 bg-vc-bg/90 border-b border-vc-border flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2 min-w-0">
                                 <span class="px-2 py-0.5 rounded-md bg-vc-blue/20 border border-vc-blue/40 font-display text-[11px] font-bold text-vc-sky shrink-0">${product.id}</span>
-                                <span class="text-[11px] font-semibold text-slate-400 truncate">${product.subCategory}</span>
+                                <span class="text-[11px] font-semibold text-slate-400 truncate">${product.setupType ? `${product.subCategory} · ${product.setupType}` : product.subCategory}</span>
                             </div>
                             <span class="px-2 py-0.5 rounded-md bg-vc-yellow text-vc-bg text-[11px] font-extrabold shrink-0">${product.badge}</span>
                         </div>
@@ -1105,8 +1471,8 @@
                 showToast('Escribe un cupón como TENSOR30 o CERO25AI');
                 return;
             }
-            if (code !== 'TENSOR30' && code !== 'CERO25AI') {
-                showToast('Cupón no válido. Usa TENSOR30 o CERO25AI');
+            if (code !== 'TENSOR30' && code !== 'CERO25AI' && !wonChallengeCoupons.includes(code)) {
+                showToast('Cupón no válido. Usa TENSOR30, CERO25AI o gana uno en Retos Diarios');
                 return;
             }
             activeCoupon = code;
@@ -1145,6 +1511,10 @@
                 discount = Math.min(30, subtotal);
             } else if (subtotal > 0 && activeCoupon === 'CERO25AI') {
                 discount = subtotal * 0.25;
+            } else if (subtotal > 0 && activeCoupon && (activeCoupon.startsWith('BACH15') || activeCoupon.startsWith('ESO15'))) {
+                discount = Math.min(15, subtotal);
+            } else if (subtotal > 0 && activeCoupon && activeCoupon.startsWith('ROB20')) {
+                discount = Math.min(20, subtotal);
             }
 
             const finalTotal = Math.max(0, subtotal - discount);
@@ -1156,9 +1526,15 @@
 
             if (activeCoupon) {
                 couponBadge.classList.remove('hidden');
-                couponText.textContent = activeCoupon === 'TENSOR30'
-                    ? 'Cupón TENSOR30 (-30,00 €)'
-                    : 'Cupón CERO25AI (-25%)';
+                if (activeCoupon === 'TENSOR30') {
+                    couponText.textContent = 'Cupón TENSOR30 (-30,00 €)';
+                } else if (activeCoupon === 'CERO25AI') {
+                    couponText.textContent = 'Cupón CERO25AI (-25%)';
+                } else if (activeCoupon.startsWith('ROB20')) {
+                    couponText.textContent = `Cupón ${activeCoupon} (-20,00 €)`;
+                } else {
+                    couponText.textContent = `Cupón ${activeCoupon} (-15,00 €)`;
+                }
             } else {
                 couponBadge.classList.add('hidden');
             }
@@ -1331,7 +1707,51 @@
                             </div>
                         `).join('')}
                     </div>
-                `
+                `,
+                retos: (() => {
+                    const todayChallenges = getDailyChallenges();
+                    const dateKey = getTodayKey();
+                    return `
+                        <span class="inline-block px-3 py-1 rounded-full bg-vc-yellow text-vc-bg text-xs font-extrabold mb-3">Cambian Cada Día · ${dateKey}</span>
+                        <h3 class="font-display text-2xl font-bold text-white">Retos Diarios Variable Cero</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-1">1 reto de Mates Bachillerato, 1 de Física/Química 3º ESO (rotativo) y 1 de Robótica con HTML/CSS/JS y Python.</p>
+                        <div class="space-y-4 my-5">
+                            ${todayChallenges.map((ch, idx) => {
+                                const unlocked = wonChallengeCoupons.includes(ch.coupon);
+                                return `
+                                    <div class="p-4 rounded-2xl bg-vc-bg border ${unlocked ? 'border-vc-yellow' : 'border-vc-border'} space-y-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-[11px] font-bold text-vc-sky">RETO #0${idx + 1} · ${ch.domain}</span>
+                                            <span class="px-2.5 py-0.5 rounded-md bg-vc-yellow text-vc-bg text-[11px] font-extrabold">${ch.rewardLabel}</span>
+                                        </div>
+                                        <p class="text-xs font-bold text-slate-300">${ch.title}</p>
+                                        <p class="text-sm font-bold text-white leading-relaxed">${ch.question}</p>
+                                        ${unlocked ? `
+                                            <div class="p-3 rounded-xl bg-vc-surface border border-vc-yellow/60 flex flex-wrap items-center justify-between gap-2">
+                                                <div>
+                                                    <span class="block text-[10px] uppercase font-bold text-vc-yellow">Cupón Ganado</span>
+                                                    <span class="font-display text-sm font-extrabold text-white tracking-wider">${ch.coupon}</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <button onclick="copyCoupon('${ch.coupon}')" class="px-3 py-1.5 rounded-lg bg-vc-surface hover:bg-vc-card border border-vc-yellow text-vc-yellow text-xs font-bold cursor-pointer">Copiar</button>
+                                                    <button onclick="closeModal(); toggleCart(); quickApplyCoupon('${ch.coupon}');" class="px-3 py-1.5 rounded-lg bg-vc-yellow text-vc-bg text-xs font-extrabold cursor-pointer">Usar en Cesta</button>
+                                                </div>
+                                            </div>
+                                        ` : `
+                                            <div class="grid grid-cols-1 gap-2">
+                                                ${ch.options.map((opt, optIdx) => `
+                                                    <button onclick="claimChallengeCoupon('${ch.id}', ${optIdx})" class="px-3.5 py-2.5 rounded-xl bg-vc-surface hover:bg-vc-card border border-vc-border hover:border-vc-yellow text-xs font-semibold text-slate-200 text-left transition-all cursor-pointer leading-snug">
+                                                        ${opt}
+                                                    </button>
+                                                `).join('')}
+                                            </div>
+                                        `}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                })()
             };
 
             content.innerHTML = templates[key] || '';
@@ -1422,8 +1842,11 @@
         window.addEventListener('DOMContentLoaded', () => {
             renderProducts();
             updateCartUI();
+            updateDailyChallengesBadge();
             startCountdown();
         });
     </script>
+</body>
+</html>
 </body>
 </html>
